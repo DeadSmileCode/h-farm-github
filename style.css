@@ -1,0 +1,268 @@
+:root {
+	--bg-color: #f7f7f7;
+	--text-color: #333;
+	--container-bg-color: #ffffff;
+	--code-bg-color: #e8e8e8;
+	--container-shadow-color: rgba(0,0,0,0.05);
+	--header-color: #1a1a1a;
+	--accent-color: #007bff;
+	--code-bg: #2d2d2d;
+	--code-text: #f1f1f1;
+	--border-color: #e0e0e0;
+	--quote-bg: #eef7ff;
+	--quote-border: #007bff;
+	--error-bg: #fff0f0;
+	--error-border: #d9534f;
+	--error-text: #a94442;
+}
+
+
+:root[theme="dark"] {
+	--bg-color: #121212;
+	--text-color: #e0e0e0;
+	--container-bg-color: #1e1e1e;
+	--container-shadow-color: rgba(100,100,100,0.3);
+	--code-bg-color: #1a1a1a;
+	--header-color: #f5f5f5;
+	--accent-color: #3399ff;
+	--code-bg: #2d2d2d;
+	--code-text: #f1f1f1;
+	--border-color: #333333;
+	--quote-bg: #1a2735;
+	--quote-border: #3399ff;
+	--error-bg: #2a1515;
+	--error-border: #d9534f;
+	--error-text: #ff9999;
+
+}
+
+
+body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	line-height: 1.7;
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	margin: 0;
+	padding: 20px;
+}
+
+.container {
+	max-width: 800px;
+	margin: 0 auto;
+	background-color: var(--container-bg-color);
+	padding: 2em 3em;
+	border-radius: 10px;
+	box-shadow: 0 4px 15px var(--container-shadow-color);
+}
+
+header h1 {
+	font-size: 2.5em;
+	color: var(--header-color);
+	text-align: center;
+	margin-bottom: 0.5em;
+	border-bottom: 2px solid var(--border-color);
+	padding-bottom: 0.5em;
+}
+
+header p {
+	text-align: center;
+	font-size: 1.1em;
+	color: #666;
+	margin-bottom: 2em;
+}
+
+nav {
+	background-color: var(--bg-color);
+	padding: 1em 1.5em;
+	border-radius: 8px;
+	margin-bottom: 2.5em;
+}
+
+nav h2 {
+	margin-top: 0;
+	font-size: 1.2em;
+	color: #555;
+}
+
+nav ol {
+	padding-left: 20px;
+	margin: 0;
+}
+
+nav li {
+	margin-bottom: 0.5em;
+}
+
+nav a {
+	color: var(--accent-color);
+	text-decoration: none;
+	font-weight: 500;
+}
+
+nav a:hover {
+	text-decoration: underline;
+}
+
+h2 {
+	font-size: 2em;
+	color: var(--header-color);
+	margin-top: 2em;
+	border-bottom: 1px solid var(--border-color);
+	padding-bottom: 0.3em;
+}
+
+h3 {
+	font-size: 1.5em;
+	color: var(--header-color);
+	margin-top: 2em;
+}
+
+code {
+	font-family: "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
+	background-color: var(--code-bg-color);
+	color: var(--text-color);
+	padding: 0.2em 0.4em;
+	border-radius: 4px;
+	font-size: 0.9em;
+}
+
+.code-block {
+	background-color: var(--code-bg);
+	color: var(--code-text);
+	padding: 1.5em;
+	border-radius: 8px;
+	margin: 1.5em 0;
+	position: relative;
+	overflow-x: auto;
+}
+
+.code-block pre {
+	margin: 0;
+	font-size: 0.95em;
+}
+
+.code-block code {
+	background: none;
+	padding: 0;
+}
+
+.code-block .output {
+	color: #aaa;
+	user-select: none;
+}
+
+.copy-btn {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	background-color: #555;
+	color: white;
+	border: none;
+	padding: 6px 12px;
+	border-radius: 5px;
+	cursor: pointer;
+	font-family: inherit;
+	font-size: 0.8em;
+	transition: background-color 0.2s;
+	opacity: 0.8;
+}
+
+.code-block:hover .copy-btn {
+	opacity: 1;
+}
+
+.copy-btn:hover {
+	background-color: #777;
+}
+
+blockquote {
+	background-color: var(--quote-bg);
+	border-left: 4px solid var(--quote-border);
+	margin: 1.5em 0;
+	padding: 1em 1.5em;
+	font-size: 0.95em;
+	color: #2c587b;
+}
+
+blockquote strong {
+	color: #1e3c54;
+}
+
+.troubleshooting {
+	background-color: var(--error-bg);
+	border: 1px solid var(--error-border);
+	border-radius: 8px;
+	padding: 1em 1.5em;
+	margin-top: 2em;
+}
+
+.troubleshooting h3 {
+	color: var(--error-text);
+	margin-top: 0;
+	border-bottom: 1px solid #f1b0ad;
+	padding-bottom: 0.5em;
+}
+
+.troubleshooting h4 {
+	color: var(--error-text);
+}
+
+footer {
+	text-align: center;
+	margin-top: 3em;
+	padding-top: 1.5em;
+	border-top: 1px solid var(--border-color);
+	color: #888;
+	font-size: 0.9em;
+}
+
+@media (max-width: 768px) {
+	.container {
+		padding: 1.5em 1em;
+	}
+	header h1 {
+		font-size: 2em;
+	}
+}
+
+.theme-switcher-container {
+	position: sticky;
+	top: 15px;
+	float: right;
+}
+
+.theme-switcher-btn {
+	background: var(--bg-color);
+	color: var(--text-color);
+	border: none;
+	border-radius: 10px; /* скругление */
+	width: 60px;
+	height: 60px;
+	font-size: 24px;
+	cursor: pointer;
+	box-shadow: 0 4px 12px var(container-shadow-color);
+	transition: 
+	  background-color 0.3s ease,
+	  color 0.3s ease,
+	  box-shadow 0.3s ease,
+	  transform 0.2s ease;
+}
+
+.theme-switcher-btn:hover {
+	transform: scale(1.05);
+	box-shadow: 0 6px 16px var(container-shadow-color);
+}
+
+.theme-switcher-btn span {
+	display: none;
+}
+
+/* показываем солнце в светлой теме */
+html:not([theme="dark"]) .theme-switcher-btn .light {
+	display: inline;
+}
+
+/* показываем луну в тёмной теме */
+html[theme="dark"] .theme-switcher-btn .dark {
+	display: inline;
+}

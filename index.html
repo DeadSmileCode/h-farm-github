@@ -1,513 +1,316 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en" theme="dark"><head>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hands-On ide: Introduction to Git and GitHub</title>
-    <style>
-        :root {
-            --bg-color: #f7f7f7;
-            --text-color: #333;
-            --header-color: #1a1a1a;
-            --accent-color: #007bff;
-            --code-bg: #2d2d2d;
-            --code-text: #f1f1f1;
-            --border-color: #e0e0e0;
-            --quote-bg: #eef7ff;
-            --quote-border: #007bff;
-            --error-bg: #fff0f0;
-            --error-border: #d9534f;
-            --error-text: #a94442;
-        }
-        
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="./style.css">
+	<title>Hands-On ide: Introduction to Git and GitHub</title>
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-            line-height: 1.7;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 2em 3em;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-
-        header h1 {
-            font-size: 2.5em;
-            color: var(--header-color);
-            text-align: center;
-            margin-bottom: 0.5em;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 0.5em;
-        }
-
-        header p {
-            text-align: center;
-            font-size: 1.1em;
-            color: #666;
-            margin-bottom: 2em;
-        }
-        
-        nav {
-            background-color: var(--bg-color);
-            padding: 1em 1.5em;
-            border-radius: 8px;
-            margin-bottom: 2.5em;
-        }
-        
-        nav h2 {
-            margin-top: 0;
-            font-size: 1.2em;
-            color: #555;
-        }
-        
-        nav ol {
-            padding-left: 20px;
-            margin: 0;
-        }
-        
-        nav li {
-            margin-bottom: 0.5em;
-        }
-
-        nav a {
-            color: var(--accent-color);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        nav a:hover {
-            text-decoration: underline;
-        }
-
-        h2 {
-            font-size: 2em;
-            color: var(--header-color);
-            margin-top: 2em;
-            border-bottom: 1px solid var(--border-color);
-            padding-bottom: 0.3em;
-        }
-
-        h3 {
-            font-size: 1.5em;
-            color: var(--header-color);
-            margin-top: 2em;
-        }
-
-        code {
-            font-family: "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
-            background-color: #e8e8e8;
-            padding: 0.2em 0.4em;
-            border-radius: 4px;
-            font-size: 0.9em;
-        }
-
-        .code-block {
-            background-color: var(--code-bg);
-            color: var(--code-text);
-            padding: 1.5em;
-            border-radius: 8px;
-            margin: 1.5em 0;
-            position: relative;
-            overflow-x: auto;
-        }
-
-        .code-block pre {
-            margin: 0;
-            font-size: 0.95em;
-        }
-        
-        .code-block code {
-            background: none;
-            padding: 0;
-        }
-        
-        .code-block .output {
-            color: #aaa;
-            user-select: none;
-        }
-
-        .copy-btn {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            background-color: #555;
-            color: white;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-family: inherit;
-            font-size: 0.8em;
-            transition: background-color 0.2s;
-            opacity: 0.8;
-        }
-        
-        .code-block:hover .copy-btn {
-            opacity: 1;
-        }
-
-        .copy-btn:hover {
-            background-color: #777;
-        }
-
-        blockquote {
-            background-color: var(--quote-bg);
-            border-left: 4px solid var(--quote-border);
-            margin: 1.5em 0;
-            padding: 1em 1.5em;
-            font-size: 0.95em;
-            color: #2c587b;
-        }
-        
-        blockquote strong {
-            color: #1e3c54;
-        }
-
-        .troubleshooting {
-            background-color: var(--error-bg);
-            border: 1px solid var(--error-border);
-            border-radius: 8px;
-            padding: 1em 1.5em;
-            margin-top: 2em;
-        }
-
-        .troubleshooting h3 {
-            color: var(--error-text);
-            margin-top: 0;
-            border-bottom: 1px solid #f1b0ad;
-            padding-bottom: 0.5em;
-        }
-        
-        .troubleshooting h4 {
-             color: var(--error-text);
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 3em;
-            padding-top: 1.5em;
-            border-top: 1px solid var(--border-color);
-            color: #888;
-            font-size: 0.9em;
-        }
-
-        @media (max-width: 768px) {
-            .container {
-                padding: 1.5em 1em;
-            }
-            header h1 {
-                font-size: 2em;
-            }
-        }
-    </style>
 </head>
 <body>
+	<div class="theme-switcher-container">
+		<button class="theme-switcher-btn" onclick="switch_theme()">
+			<span class="light">☀️</span>
+			<span class="dark">🌙</span>
+		</button>
+	</div>
 
-    <div class="container">
-        <header>
-            <h1>Hands-On Guide: Introduction to Git and GitHub</h1>
-            <p>A step-by-step guide for Mac users to master the basics of version control.</p>
-        </header>
-        
-        <nav>
-            <h2>Table of Contents</h2>
-            <ol>
-                <li><a href="#part1">Working with Git Locally</a></li>
-                <li><a href="#part2">Connecting to GitHub with SSH</a></li>
-                <li><a href="#troubleshooting">Troubleshooting SSH Errors</a></li>
-                <li><a href="#part3">Combining Local Git and GitHub</a></li>
-            </ol>
-        </nav>
 
-        <main>
-            <article id="part1">
-                <h2>Part 1: The Solo Developer - Working with Git Locally</h2>
-                <p><strong>Goal:</strong> Understand the core concepts of Git and master the basic workflow for a project that only exists on your computer.</p>
+	<div class="container">
+		<header>
+			<h1>Hands-On Guide: Introduction to Git and GitHub</h1>
+			<p>A step-by-step guide for Mac users to master the basics of version control.</p>
+		</header>
+		
+		<nav>
+			<h2>Table of Contents</h2>
+			<ol>
+				<li><a href="#part1">Working with Git Locally</a></li>
+				<li><a href="#part2">Connecting to GitHub with SSH</a></li>
+				<li><a href="#troubleshooting">Troubleshooting SSH Errors</a></li>
+				<li><a href="#part3">Combining Local Git and GitHub</a></li>
+			</ol>
+		</nav>
 
-                <section>
-                    <h3>Step 1.1: Configure Git</h3>
-                    <p>First, we need to tell Git who you are. This is a one-time setup on your machine.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git config --global user.name "Your Name"
+		<main>
+			<article id="part1">
+				<h2>Part 1: The Solo Developer - Working with Git Locally</h2>
+				<p><strong>Goal:</strong> Understand the core concepts of Git and master the basic workflow for a project that only exists on your computer.</p>
+
+				<section>
+					<h3>Step 1.1: Configure Git</h3>
+					<p>First, we need to tell Git who you are. This is a one-time setup on your machine.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git config --global user.name "Your Name"
 git config --global user.email "you@example.com"</code></pre>
-                    </div>
-                </section>
+					</div>
+				</section>
 
-                <section>
-                    <h3>Step 1.2: Create a Project</h3>
-                    <p>Navigate to your Desktop and create a new project folder:</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>cd ~/Desktop
+				<section>
+					<h3>Step 1.2: Create a Project</h3>
+					<p>Navigate to your Desktop and create a new project folder:</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>cd ~/Desktop
 mkdir my-first-git-project
 cd my-first-git-project</code></pre>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3>Step 1.3: Initialize the Repository</h3>
-                    <p>Turn this folder into a Git repository.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git init</code></pre>
-                        <pre class="output"><code>Initialized empty Git repository in /Users/YourUsername/Desktop/my-first-git-project/.git/</code></pre>
-                    </div>
-                    <blockquote><strong>What did this do?</strong> It created a hidden sub-folder named <code>.git</code>. This is the "repository" where Git stores all history.</blockquote>
-                </section>
+					</div>
+				</section>
+				
+				<section>
+					<h3>Step 1.3: Initialize the Repository</h3>
+					<p>Turn this folder into a Git repository.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git init</code></pre>
+						<pre class="output"><code>Initialized empty Git repository in /Users/YourUsername/Desktop/my-first-git-project/.git/</code></pre>
+					</div>
+					<blockquote><strong>What did this do?</strong> It created a hidden sub-folder named <code>.git</code>. This is the "repository" where Git stores all history.</blockquote>
+				</section>
 
-                <section>
-                    <h3>Step 1.4: The Core Workflow (Add &amp; Commit)</h3>
-                    <p>1. <strong>Create a file.</strong></p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>echo "My Awesome Project" &gt; README.md</code></pre>
-                    </div>
-                    <p>2. <strong>Check the status.</strong> This is your most important command.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git status</code></pre>
-                        <pre class="output"><code>On branch master
+				<section>
+
+					<h3>Step 1.4: The Core Workflow (Add &amp; Commit)</h3>
+					<p>1. <strong>Create a file.</strong></p>
+
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>echo "My Awesome Project" &gt; README.md</code></pre>
+					</div>
+
+
+					<p>2. <strong>Check the status.</strong> This is your most important command.</p>
+				   
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git status</code></pre>
+						<pre class="output"><code>On branch master
 No commits yet
 Untracked files:
-  (use "git add &lt;file&gt;..." to include in what will be committed)
-        README.md</code></pre>
-                    </div>
-                    <p>3. <strong>Stage the file</strong> to prepare it for the next commit.</p>
-                     <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git add README.md</code></pre>
-                    </div>
-                    <p>4. <strong>Commit the file</strong> to permanently save a snapshot.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git commit -m "Initial commit: Add README file"</code></pre>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3>Step 1.5: Viewing History</h3>
-                    <p>Use <code>git log</code> to see the commits you've made.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git log --oneline</code></pre>
-                        <pre class="output"><code>a1b2c3d (HEAD -&gt; master) Initial commit: Add README file</code></pre>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3>Step 1.6: "Time Travel" with Checkout</h3>
-                    <p>You can view your project at any point in its history.</p>
-                    <p>1. Make and commit another change.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>echo "This project is for learning Git." &gt;&gt; README.md
+	(use "git add &lt;file&gt;..." to include in what will be committed)
+		README.md</code></pre>
+					</div>
+
+
+					<p>3. <strong>Stage the file</strong> to prepare it for the next commit. <br/>
+					It is necessary to add files with a new commit every time, regardless of whether it is new or already existing.</p>
+					
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git add README.md</code></pre>
+					</div>
+
+
+					<p>4. <strong>Commit the file</strong> to permanently save a snapshot.</p>
+					
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git commit -m "Initial commit: Add README file"</code></pre>
+					</div>
+
+					<p>5. <strong>Commit the file with auto add</strong> to permanently save a snapshot with add already existing file.</p>
+					
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git commit -am "Initial commit: Add ALL file"</code></pre>
+					</div>
+
+				</section>
+				
+				<section>
+					<h3>Step 1.5: Viewing History</h3>
+					<p>Use <code>git log</code> to see the commits you've made.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git log --oneline</code></pre>
+						<pre class="output"><code>a1b2c3d (HEAD -&gt; master) Initial commit: Add README file</code></pre>
+					</div>
+				</section>
+				
+				<section>
+					<h3>Step 1.6: "Time Travel" with Checkout</h3>
+					<p>You can view your project at any point in its history.</p>
+					<p>1. Make and commit another change.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>echo "This project is for learning Git." &gt;&gt; README.md
 git add README.md
 git commit -m "Add project description to README"</code></pre>
-                    </div>
-                    <p>2. Copy the hash of your <strong>first</strong> commit, then use <code>git checkout</code> to travel back to it.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git checkout &lt;hash_of_your_first_commit&gt;</code></pre>
-                    </div>
-                    <p>3. To return to the present, checkout the main branch.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git checkout master</code></pre>
-                    </div>
-                </section>
-            </article>
+					</div>
+					<p>2. Copy the hash of your <strong>first</strong> commit, then use <code>git checkout</code> to travel back to it.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git checkout &lt;hash_of_your_first_commit&gt;</code></pre>
+					</div>
+					<p>3. To return to the present, checkout the main branch.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git checkout master</code></pre>
+					</div>
+				</section>
+			</article>
 
-            <article id="part2">
-                <h2>Part 2: Connecting to GitHub with SSH</h2>
-                <p><strong>Goal:</strong> Create a secure link between your computer and your GitHub account so you can transfer code without needing a password.</p>
-                
-                <section>
-                    <h3>Step 2.2: Generate Your SSH Key Pair</h3>
-                    <p>1. Run this command in your Terminal, replacing the email with your own.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
-                    </div>
-                    <p>2. Press <strong>Enter</strong> three times to accept the defaults and leave the passphrase blank.</p>
-                </section>
+			<article id="part2">
+				<h2>Part 2: Connecting to GitHub with SSH</h2>
+				<p><strong>Goal:</strong> Create a secure link between your computer and your GitHub account so you can transfer code without needing a password.</p>
+				
+				<section>
+					<h3>Step 2.2: Generate Your SSH Key Pair</h3>
+					<p>1. Run this command in your Terminal, replacing the email with your own.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>ssh-keygen -t ed25519 -C "you@example.com"</code></pre>
+					</div>
+					<p>2. Press <strong>Enter</strong> three times to accept the defaults and leave the passphrase blank.</p>
+				</section>
 
-                <section>
-                    <h3>Step 2.3: Copy Your Public Key</h3>
-                    <p>Run this macOS-specific command to copy your public key.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code></pre>
-                    </div>
-                </section>
-                
-                <section>
-                    <h3>Step 2.4: Add the Key to GitHub</h3>
-                    <ol>
-                        <li>Go to <strong>GitHub.com</strong> and log in.</li>
-                        <li>Click your profile picture → <strong>Settings</strong>.</li>
-                        <li>Click <strong>SSH and GPG keys</strong> in the left sidebar.</li>
-                        <li>Click <strong>New SSH key</strong>.</li>
-                        <li>Give it a <strong>Title</strong> (e.g., "My Mac Laptop").</li>
-                        <li>Paste your key into the <strong>Key</strong> field.</li>
-                        <li>Click <strong>Add SSH key</strong>.</li>
-                    </ol>
-                </section>
+				<section>
+					<h3>Step 2.3: Copy Your Public Key</h3>
 
-                <section>
-                    <h3>Step 2.5: Verify the Connection</h3>
-                    <p>1. In your Terminal, run:</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>ssh -T git@github.com</code></pre>
-                    </div>
-                     <p>2. You may see a warning. Type <code>yes</code> and press Enter.</p>
-                    <blockquote><strong>Success Message:</strong> You should see:<br><code>Hi YourUsername! You've successfully authenticated...</code></blockquote>
-                </section>
-            </article>
+					<p><strong>MacOS: </strong>Run this specific command to copy your public key.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code></pre>
+					</div>
 
-            <article id="troubleshooting" class="troubleshooting">
-                <h3>Troubleshooting: Fixing "Permission denied (publickey)"</h3>
-                <p>If Step 2.5 failed, it means your Mac and GitHub 
+					<p><strong>Linux: </strong>Run this command to show your public key. After you can copy it(You need to copy all output).</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>cat ~/.ssh/id_ed25519.pub</code></pre>
+						<pre class="output"><code>ssh-ed25519 &lt;Hash-Key&gt; you@example.com</code></pre>
+					</div>
+				</section>
+				
+				<section>
+					<h3>Step 2.4: Add the Key to GitHub</h3>
+					<ol>
+						<li>Go to <strong>GitHub.com</strong> and log in.</li>
+						<li>Click your profile picture → <strong>Settings</strong>.</li>
+						<li>Click <strong>SSH and GPG keys</strong> in the left sidebar.</li>
+						<li>Click <strong>New SSH key</strong>.</li>
+						<li>Give it a <strong>Title</strong> (e.g., "My Mac Laptop").</li>
+						<li>Paste your key into the <strong>Key</strong> field.</li>
+						<li>Click <strong>Add SSH key</strong>.</li>
+					</ol>
+				</section>
+
+				<section>
+					<h3>Step 2.5: Verify the Connection</h3>
+					<p>1. In your Terminal, run:</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>ssh -T git@github.com</code></pre>
+					</div>
+					 <p>2. You may see a warning. Type <code>yes</code> and press Enter.</p>
+					<blockquote><strong>Success Message:</strong> You should see:<br><code>Hi YourUsername! You've successfully authenticated...</code></blockquote>
+				</section>
+			</article>
+
+			<article id="troubleshooting" class="troubleshooting">
+				<h3>Troubleshooting: Fixing "Permission denied (publickey)"</h3>
+				<p>If Step 2.5 failed, it means your Mac and GitHub 
 aren't communicating correctly. Let's fix it. After each step below, try
  the verification command again: <code>ssh -T git@github.com</code></p>
-                
-                <section>
-                    <h4>Step 1: Verify the Correct Key is on GitHub (Most Common Issue)</h4>
-                    <p>A simple copy-paste error is the most frequent cause.</p>
-                    <p>1. <strong>Get the key's "fingerprint" on your Mac:</strong></p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>ssh-keygen -lf ~/.ssh/id_ed25519.pub</code></pre>
-                        <pre class="output"><code>255 SHA256:AbCdEfGh... you@example.com</code></pre>
-                    </div>
-                    <p>2. <strong>Compare this with the fingerprint on GitHub.</strong> Go to your SSH keys page on GitHub and check if the long string of characters matches exactly.</p>
-                    <ul>
-                        <li><strong>If NO:</strong> The key on GitHub is wrong. Delete it, re-copy the key with <code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code>, and add it again on GitHub.</li>
-                        <li><strong>If YES:</strong> The key is correct. Proceed to the next step.</li>
-                    </ul>
-                </section>
+				
+				<section>
+					<h4>Step 1: Verify the Correct Key is on GitHub (Most Common Issue)</h4>
+					<p>A simple copy-paste error is the most frequent cause.</p>
+					<p>1. <strong>Get the key's "fingerprint" on your Mac:</strong></p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>ssh-keygen -lf ~/.ssh/id_ed25519.pub</code></pre>
+						<pre class="output"><code>255 SHA256:AbCdEfGh... you@example.com</code></pre>
+					</div>
+					<p>2. <strong>Compare this with the fingerprint on GitHub.</strong> Go to your SSH keys page on GitHub and check if the long string of characters matches exactly.</p>
+					<ul>
+						<li><strong>If NO:</strong> The key on GitHub is wrong. Delete it, re-copy the key with <code>pbcopy &lt; ~/.ssh/id_ed25519.pub</code>, and add it again on GitHub.</li>
+						<li><strong>If YES:</strong> The key is correct. Proceed to the next step.</li>
+					</ul>
+				</section>
 
-                <section>
-                    <h4>Step 2: Add Your SSH Key to the ssh-agent (Very Likely Fix)</h4>
-                    <p>The `ssh-agent` is a helper that manages your keys. You may need to tell it about your new one.</p>
-                    <p>1. <strong>Start the agent:</strong></p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>eval "$(ssh-agent -s)"</code></pre>
-                    </div>
-                    <p>2. <strong>Add your private key to the agent.</strong></p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code></pre>
-                        <pre class="output"><code>Identity added: /Users/YourUsername/.ssh/id_ed25519 (you@example.com)</code></pre>
-                    </div>
-                    <p>Now, try verifying the connection. This usually solves the problem.</p>
-                </section>
-                
-                <section>
-                    <h4>Step 3: Just in Case - Check File Permissions</h4>
-                    <p>SSH requires your private key to be secure. If permissions are too open, it will refuse to use it.</p>
-                     <p>1. Check the permissions:</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>ls -l ~/.ssh/id_ed25519</code></pre>
-                    </div>
-                     <p>2. The output must start with <code>-rw-------</code>. If it doesn't, fix it with this command:</p>
-                      <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>chmod 600 ~/.ssh/id_ed25519</code></pre>
-                    </div>
-                </section>
-            </article>
+				<section>
+					<h4>Step 2: Add Your SSH Key to the ssh-agent (Very Likely Fix)</h4>
+					<p>The `ssh-agent` is a helper that manages your keys. You may need to tell it about your new one.</p>
+					<p>1. <strong>Start the agent:</strong></p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>eval "$(ssh-agent -s)"</code></pre>
+					</div>
+					<p>2. <strong>Add your private key to the agent.</strong></p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>ssh-add --apple-use-keychain ~/.ssh/id_ed25519</code></pre>
+						<pre class="output"><code>Identity added: /Users/YourUsername/.ssh/id_ed25519 (you@example.com)</code></pre>
+					</div>
+					<p>Now, try verifying the connection. This usually solves the problem.</p>
+				</section>
+				
+				<section>
+					<h4>Step 3: Just in Case - Check File Permissions</h4>
+					<p>SSH requires your private key to be secure. If permissions are too open, it will refuse to use it.</p>
+					 <p>1. Check the permissions:</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>ls -l ~/.ssh/id_ed25519</code></pre>
+					</div>
+					 <p>2. The output must start with <code>-rw-------</code>. If it doesn't, fix it with this command:</p>
+					  <div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>chmod 600 ~/.ssh/id_ed25519</code></pre>
+					</div>
+				</section>
+			</article>
 
-            <article id="part3">
-                <h2>Part 3: Combining Local Git and GitHub</h2>
-                <p>Now we'll cover the two main scenarios for connecting your local and remote work.</p>
+			<article id="part3">
+				<h2>Part 3: Combining Local Git and GitHub</h2>
+				<p>Now we'll cover the two main scenarios for connecting your local and remote work.</p>
 
-                <section>
-                    <h3>Scenario 3a: Clone an Existing GitHub Repo</h3>
-                    <p>This is for joining a project that already exists on GitHub.</p>
-                    <p>1. On GitHub, click the <strong>"&lt;&gt; Code"</strong> button, select <strong>SSH</strong>, and copy the URL.</p>
-                    <p>2. In Terminal, clone the repository.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>cd ~/Desktop
+				<section>
+					<h3>Scenario 3a: Clone an Existing GitHub Repo</h3>
+					<p>This is for joining a project that already exists on GitHub.</p>
+					<p>1. On GitHub, click the <strong>"&lt;&gt; Code"</strong> button, select <strong>SSH</strong>, and copy the URL.</p>
+					<p>2. In Terminal, clone the repository.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>cd ~/Desktop
 git clone git@github.com:Username/RepoName.git</code></pre>
-                    </div>
-                </section>
+					</div>
+				</section>
 
-                <section>
-                    <h3>Scenario 3b: Push a Local Repo to GitHub</h3>
-                    <p>This is for a project you started locally.</p>
-                    <p>1. On GitHub, create a <strong>new, empty repository</strong>. Do not add a README or any other files.</p>
-                    <p>2. In Terminal, navigate to your local project folder.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>cd ~/Desktop/my-first-git-project</code></pre>
-                    </div>
-                    <p>3. Connect your local repo to the remote one using the SSH URL from GitHub.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git remote add origin git@github.com:YourUsername/my-first-git-project.git</code></pre>
-                    </div>
-                     <p>4. Rename your local branch to <code>main</code>.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git branch -M main</code></pre>
-                    </div>
-                    <p>5. Push your code to GitHub.</p>
-                    <div class="code-block">
-                        <button class="copy-btn">Copy</button>
-                        <pre><code>git push -u origin main</code></pre>
-                    </div>
-                </section>
-            </article>
-        </main>
-        
-        <footer>
-            <p>End of Tutorial. Congratulations!</p>
-        </footer>
-    </div>
+				<section>
+					<h3>Scenario 3b: Push a Local Repo to GitHub</h3>
+					<p>This is for a project you started locally.</p>
+					<p>1. On GitHub, create a <strong>new, empty repository</strong>. Do not add a README or any other files.</p>
+					<p>2. In Terminal, navigate to your local project folder.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>cd ~/Desktop/my-first-git-project</code></pre>
+					</div>
+					<p>3. Connect your local repo to the remote one using the SSH URL from GitHub.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git remote add origin git@github.com:YourUsername/my-first-git-project.git</code></pre>
+					</div>
+					 <p>4. Rename your local branch to <code>main</code>.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git branch -M main</code></pre>
+					</div>
+					<p>5. Push your code to GitHub.</p>
+					<div class="code-block">
+						<button class="copy-btn">Copy</button>
+						<pre><code>git push -u origin main</code></pre>
+					</div>
+				</section>
+			</article>
+		</main>
+		
+		<footer>
+			<p>End of Tutorial. Congratulations!</p>
+		</footer>
+	</div>
 
-    <script>
-        document.querySelectorAll('.copy-btn').forEach(button => {
-            button.addEventListener('click', () => {
-                const codeBlock = button.parentElement;
-                // Select all <pre> tags within the block that are NOT outputs
-                const commandPres = Array.from(codeBlock.querySelectorAll('pre:not(.output)'));
-                const commandText = commandPres.map(pre => pre.textContent.trim()).join('\n');
-                
-                navigator.clipboard.writeText(commandText).then(() => {
-                    button.textContent = 'Copied!';
-                    setTimeout(() => {
-                        button.textContent = 'Copy';
-                    }, 2000);
-                }).catch(err => {
-                    console.error('Failed to copy: ', err);
-                });
-            });
-        });
-        
-        document.querySelectorAll('nav a').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const targetElement = document.querySelector(this.getAttribute('href'));
-                if (targetElement) {
-                    targetElement.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    </script>
+	<script type="application/javascript" src="./index.js"></script>
 
 </body></html>
