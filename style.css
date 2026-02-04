@@ -3,14 +3,19 @@
 	--text-color: #333;
 	--container-bg-color: #ffffff;
 	--code-bg-color: #e8e8e8;
+	--code-color: #1e1e1e;
 	--container-shadow-color: rgba(0,0,0,0.05);
 	--header-color: #1a1a1a;
 	--accent-color: #007bff;
 	--code-bg: #2d2d2d;
 	--code-text: #f1f1f1;
 	--border-color: #e0e0e0;
+
 	--quote-bg: #eef7ff;
+	--quote-color: #2c587b;
+	--quote-strong-color: #1e3c54;
 	--quote-border: #007bff;
+
 	--error-bg: #fff0f0;
 	--error-border: #d9534f;
 	--error-text: #a94442;
@@ -22,14 +27,19 @@
 	--text-color: #e0e0e0;
 	--container-bg-color: #1e1e1e;
 	--container-shadow-color: rgba(100,100,100,0.3);
-	--code-bg-color: #1a1a1a;
+	--code-bg-color: #2a2a2a;
+	--code-color: #dfdfdf;
 	--header-color: #f5f5f5;
 	--accent-color: #3399ff;
 	--code-bg: #2d2d2d;
 	--code-text: #f1f1f1;
 	--border-color: #333333;
+
 	--quote-bg: #1a2735;
-	--quote-border: #3399ff;
+	--quote-color: #6295BD;
+	--quote-strong-color: #3A6F9B;
+	--quote-border: #007bff;
+
 	--error-bg: #2a1515;
 	--error-border: #d9534f;
 	--error-text: #ff9999;
@@ -120,7 +130,7 @@ h3 {
 code {
 	font-family: "SF Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", monospace;
 	background-color: var(--code-bg-color);
-	color: var(--text-color);
+	color: var(--code-color);
 	padding: 0.2em 0.4em;
 	border-radius: 4px;
 	font-size: 0.9em;
@@ -143,6 +153,7 @@ code {
 
 .code-block code {
 	background: none;
+	color: #dfdfdf;
 	padding: 0;
 }
 
@@ -181,11 +192,11 @@ blockquote {
 	margin: 1.5em 0;
 	padding: 1em 1.5em;
 	font-size: 0.95em;
-	color: #2c587b;
+	color: var(--quote-color);
 }
 
 blockquote strong {
-	color: #1e3c54;
+	color: var(--quote-strong-color);
 }
 
 .troubleshooting {
